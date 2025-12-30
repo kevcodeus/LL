@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-0">Management Console</h2>
+            <p class="text-muted small">Overview of all hosted laboratory environments</p>
+        </div>
+        <a href="/add-lab" class="btn btn-cyber px-4">+ Create New Lab</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="lab-card p-3 border-start border-4 border-primary">
+                <small class="text-muted d-block text-uppercase fw-bold">Total Projects</small>
+                <h3 class="fw-bold mb-0 text-white">{{ labs|length }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="lab-card p-3 border-start border-4 border-success">
+                <small class="text-muted d-block text-uppercase fw-bold">Active Status</small>
+                <h3 class="fw-bold mb-0 text-white">Live</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="lab-card p-3 border-start border-4 border-info">
+                <small class="text-muted d-block text-uppercase fw-bold">Security Level</small>
+                <h3 class="fw-bold mb-0 text-white">Admin Enforced</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="lab-card overflow-hidden shadow">
+        <table class="table table-dark table-hover mb-0 align-middle">
+            <thead class="bg-secondary bg-opacity-10 text-uppercase small">
+                <tr>
+                    <th class="ps-4">Laboratory Name</th>
+                    <th>Category</th>
+                    <th>Difficulty</th>
+                    <th>Launches</th>
+                    <th>Status</th>
+                    <th class="pe-4 text-end">Management</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lab in labs %}
+                <tr>
+                    <td class="ps-4">
+                        <div class="fw-bold text-gradient" style="font-size: 1.1rem;">{{ lab.name }}</div>
+                        <div class="text-white opacity-75 extra-small mt-1 mono">{{ lab.url }}</div>
+                    </td>
+                    <td><span class="badge bg-secondary opacity-75">{{ lab.category }}</span></td>
+                    <td class="text-white">{{ lab.difficulty }}</td>
+                    <td class="text-white"><i class="fas fa-rocket me-2 text-info"></i>{{ lab.launch_count }}</td>
+                    <td>
+                        {% if lab.is_active %}
+                        <span class="text-success small fw-bold"><i class="fas fa-check-circle me-1"></i> Public</span>
+                        {% else %}
+                        <span class="text-danger small fw-bold"><i class="fas fa-times-circle me-1"></i> Hidden</span>
+                        {% endif %}
+                    </td>
+                    <td class="pe-4 text-end">
+    <div class="d-flex justify-content-end gap-2">
+        <a href="/toggle/{{ lab.id }}" class="btn btn-sm btn-toggle-status shadow-sm">
+            <i class="fas fa-sync-alt"></i> Toggle
+        </a>
+        
+        <a href="{{ url_for('delete_lab', id=lab.id) }}" 
+   class="btn btn-sm btn-outline-danger" 
+   onclick="return confirm('Are you sure?')">
+    <i class="fas fa-trash-alt"></i>
+</a>
+    </div>
+</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    /* Styling for the URL and readability */
+    .extra-small { font-size: 0.8rem; letter-spacing: 0.5px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .table-dark { --bs-table-bg: transparent; color: #ffffff; }
+    
+    /* Make the rows more readable on hover */
+    .table-hover tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .badge-beginner { background: #10b981; color: white; }
+    .badge-intermediate { background: #f59e0b; color: white; }
+    .badge-advanced { background: #ef4444; color: white; }
+    .btn {
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.375rem;
+    --bs-btn-font-family: ;
+    --bs-btn-font-size: 1rem
+16px
+;
+    --bs-btn-font-weight: 400;
+    --bs-btn-line-height: 1.5;
+    --bs-btn-color: #fffafa;
+    --bs-btn-bg: #c1101000;
+    --bs-btn-border-width: var(--bs-border-width);
+    --bs-btn-border-color: #ff0303f5;
+    --bs-btn-border-radius: var(--bs-border-radius);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
+    --bs-btn-disabled-opacity: 0.65;
+    --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);
+    display: inline-block;
+    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
+    font-family: var(--bs-btn-font-family);
+    font-size: var(--bs-btn-font-size);
+    font-weight: var(--bs-btn-font-weight);
+    line-height: var(--bs-btn-line-height);
+    color: var(--bs-btn-color);
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
+    border-radius: var(--bs-btn-border-radius);
+    background-color: var(--bs-btn-bg);
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+
+</style>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-5">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="text-cyan fw-bold text-decoration-none">Directory</a></li>
+            <li class="breadcrumb-item active text-white opacity-50">{{ category_name }}</li>
+        </ol>
+    </nav>
+    <div class="d-flex align-items-center">
+        <div class="bg-primary p-3 rounded-4 me-4 shadow-lg">
+            <i class="fas fa-folder-open fa-2x text-white"></i>
+        </div>
+        <div>
+            <h1 class="display-5 fw-bold text-white mb-0">{{ category_name }} <span class="text-gradient">Labs</span></h1>
+            <p class="text-white opacity-50 mb-0">Browsing all verified environments in this sector.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for lab in labs %}
+    <div class="col-md-6 col-lg-4">
+        <div class="lab-card p-4 h-100 d-flex flex-column border-2">
+            <div class="d-flex justify-content-between mb-3 align-items-center">
+                <span class="badge badge-{{ lab.difficulty|lower }} px-3 py-2 rounded-pill">
+                    {{ lab.difficulty }}
+                </span>
+                <span class="text-cyan small fw-bold mono">ID: 00{{ lab.id }}</span>
+            </div>
+
+            <h3 class="fw-bold text-white mb-3">{{ lab.name }}</h3>
+            
+            <p class="text-white opacity-75 flex-grow-1 mb-4" style="font-size: 0.95rem; line-height: 1.6;">
+                {{ lab.short_desc }}
+            </p>
+
+            <div class="mt-auto pt-4 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <div class="text-white">
+                    <span class="opacity-50 small">Created by</span><br>
+                    <span class="fw-bold text-cyan">{{ lab.creator }}</span>
+                </div>
+                
+                <a href="/launch/{{ lab.id }}" target="_blank" class="btn-launch-final">
+                    LAUNCH <i class="fas fa-bolt ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5">
+        <div class="lab-card p-5">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h3 class="text-white">No active labs found here yet.</h3>
+            <a href="/" class="btn btn-cyber mt-3">Return to Main Tree</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    /* Final "Launch" Button - Extreme Readability */
+    .btn-launch-final {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        display: inline-block;
+        transition: 0.3s all ease;
+        border: 2px solid #ffffff;
+    }
+
+    .btn-launch-final:hover {
+        background-color: transparent !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Badge Difficulty Colors */
+    .badge-beginner { background: #059669; color: white; }
+    .badge-intermediate { background: #d97706; color: white; }
+    .badge-advanced { background: #dc2626; color: white; }
+    
+    .text-cyan { color: #22d3ee !important; }
+</style>
+{% endblock %}

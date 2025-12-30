@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mb-5 py-4">
+    <h1 class="display-3 fw-bold text-white mb-3">Skill <span class="text-gradient">Trees</span></h1>
+    <p class="text-white opacity-75 lead mx-auto" style="max-width: 700px;">
+        Select a security domain below to explore specialized, active laboratory instances and master your craft.
+    </p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    {% for category, category_labs in labs|groupby('category') %}
+    <div class="col-md-6 col-lg-4 col-xl-3">
+        <a href="/category/{{ category }}" class="text-decoration-none group">
+            <div class="lab-card p-5 text-center d-flex flex-column align-items-center justify-content-center">
+                <div class="mb-4">
+                    <div class="category-circle">
+                        <i class="fas fa-microchip fa-2x text-gradient"></i>
+                    </div>
+                </div>
+                <h2 class="fw-bold text-white mb-2">{{ category if category else "General" }}</h2>
+                <div class="count-badge">
+                    {{ category_labs|length }} Labs Available
+                </div>
+                <div class="mt-4 fw-bold text-cyan small text-uppercase tracking-widest">
+                    Enter Domain <i class="fas fa-arrow-right ms-2"></i>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .category-circle {
+        width: 80px; height: 80px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        transition: 0.3s all;
+    }
+    .lab-card:hover .category-circle {
+        background: var(--accent);
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    }
+    .count-badge {
+        background: #1e293b;
+        color: #22d3ee;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+    .text-cyan { color: #22d3ee; }
+</style>
+{% endblock %}
